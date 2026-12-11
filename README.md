@@ -1,24 +1,21 @@
-# Pixel Perfect Replica
+# House of Sheru
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/437dcd4d-d286-4e89-bf33-5e8b30cfbdb9).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Landing page for **House of Sheru** featuring **Sheru Bhai**, **Bablu**, and **Kaalu**, built with TanStack Start, React 19, Tailwind CSS v4, and TypeScript.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Install dependencies (Node.js 22+):
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+## Scripts
+
+- `npm run dev` — start the Vite development server
+- `npm run build` — build for production
+- `npm run preview` — preview the production build
+- `npm run lint` — run Oxlint
+- `npm run test` — run Vitest routing and UI tests
+- `npm run format` — format with Prettier

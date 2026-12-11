@@ -1,23 +1,43 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { CodeAndChronicles } from "@/components/CodeAndChronicles";
+import { HeroSection } from "@/components/HeroSection";
+import { PrideShowcase } from "@/components/PrideShowcase";
+import { SiteLayout } from "@/components/SiteLayout";
+import type { CharacterId } from "@/data/characters";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "House of Sheru — Sheru Bhai, Bablu & Kaalu" },
+      {
+        name: "description",
+        content:
+          "Rule the concrete jungle with Sheru Bhai, Bablu, and Kaalu. Explore the Inner Circle dossiers, the House Code, and the Chronicles.",
+      },
+      { property: "og:title", content: "House of Sheru — Sheru Bhai, Bablu & Kaalu" },
+      {
+        property: "og:description",
+        content:
+          "Rule the concrete jungle with Sheru Bhai, Bablu, and Kaalu. Explore the Inner Circle dossiers, the House Code, and the Chronicles.",
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [selectedCharacter, setSelectedCharacter] = useState<CharacterId>("sheru-bhai");
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <SiteLayout>
+      <HeroSection onSelectCharacter={setSelectedCharacter} />
+      <PrideShowcase
+        selectedId={selectedCharacter}
+        onSelectCharacter={setSelectedCharacter}
       />
-    </div>
+      <CodeAndChronicles />
+    </SiteLayout>
   );
 }
